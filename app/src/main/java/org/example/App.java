@@ -3,12 +3,19 @@
  */
 package org.example;
 
-public class App {
-    public String getGreeting() {
-        return "Hello World!";
-    }
+import java.util.HashMap;
+import org.example.Huffman.TableEntry;
 
-    public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
-    }
+public class App {
+
+  public String getGreeting() {
+    return "Hello World!";
+  }
+
+  public static void main(String[] args) {
+    Huffman test = new Huffman();
+    String compressed = test.compress("Hello World");
+    System.out.println(compressed);
+    //System.out.println(new App().getGreeting());
+  }
 }
