@@ -3,19 +3,27 @@
  */
 package org.example;
 
-import java.util.HashMap;
-import org.example.Huffman.TableEntry;
-
 public class App {
 
   public String getGreeting() {
     return "Hello World!";
   }
 
+  // public static void main(String[] args) {
+  //   Huffman test = new Huffman();
+  //   String compressed = test.compress("Hello World");
+  //   String decompressed = test.decompress(compressed, test.getTable());
+  //   System.out.println(compressed);
+  //   System.out.println(decompressed);
+  //   //System.out.println(new App().getGreeting());
+  // }
   public static void main(String[] args) {
-    Huffman test = new Huffman();
-    String compressed = test.compress("Hello World");
-    System.out.println(compressed);
-    //System.out.println(new App().getGreeting());
+    Huffman huffman = new Huffman();
+
+    String encodedText = huffman.compress("Hello World");
+    System.out.println("Compressed: " + encodedText);
+
+    String originalText = huffman.decompress(encodedText, huffman.getTable());
+    System.out.println("Decompressed: " + originalText);
   }
 }
